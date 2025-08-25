@@ -29,23 +29,7 @@ const Manager = () => {
 
     }, []);
 
-    //     useEffect(() => {
-    //     let passwords = localStorage.getItem("passwords");
-    //     if (passwords) {
-    //         setpasswordArray(JSON.parse(passwords));
-    //     }
-
-    //     // 🆕 Fetch from backend
-    //     fetch("http://localhost:2000/")
-    //         .then(res => res.json())
-    //         .then(data => {
-    //             setpasswordArray(data);
-    //             localStorage.setItem("passwords", JSON.stringify(data));
-    //         })
-    //         .catch(err => console.error("Error fetching passwords:", err));
-    // }, []);
-
-
+  
     const copytext = (text) => {
         toast.info('🦄 Copied to Clipboard!!', {
             position: "bottom-left",
@@ -75,32 +59,6 @@ const Manager = () => {
         }
     }
 
-    // const savePassword = async () => {
-    //     // console.log(form)
-    //     if (form.site.length > 3 && form.username.length > 3 && form.password.length > 3) {
-    //         setpasswordArray([...passwordArray, { ...form, id: uuidv4() }])
-
-    //         await fetch("http://localhost:2000/", { method: "DELETE", headers: { "content-Type": "application/json" }, body: JSON.stringify({ id:form.id }) })
-    //         await fetch("http://localhost:2000/", { method: "POST", headers: { "content-Type": "application/json" }, body: JSON.stringify({ ...form, id: uuidv4() }) })
-    //         // localStorage.setItem("passwords", JSON.stringify([...passwordArray, { ...form, id: uuidv4() }]));
-    //         // console.log([...passwordArray, form])
-    //         setform({ site: "", username: "", password: "" })
-    //         toast.info('🦄 Saved Successfully!!', {
-    //             position: "bottom-left",
-    //             autoClose: 3000,
-    //             hideProgressBar: false,
-    //             closeOnClick: false,
-    //             pauseOnHover: true,
-    //             draggable: true,
-    //             progress: undefined,
-    //             theme: "dark",
-    //             // transition: Bounce,
-    //         });
-    //     }
-    //     else {
-    //         toast('Error: Password not saved!')
-    //     }
-    // }
 
     const savePassword = async () => {
         if (form.site.length > 3 && form.username.length > 3 && form.password.length > 3) {
@@ -135,27 +93,6 @@ const Manager = () => {
         }
     };
 
-    // const deletePassword = async (id) => {
-    //     console.log("Deleted item with ID:", id)
-    //     let c = confirm("Do you really want to Delete it?")
-    //     if (c) {
-    //         setpasswordArray(passwordArray.filter(item => item.id !== id))
-    //         let res = await fetch("http://localhost:2000/", { method: "DELETE", headers: { "content-Type": "application/json" }, body: JSON.stringify({ id }) })
-    //         // localStorage.setItem("passwords", JSON.stringify(passwordArray.filter(item => item.id !== id)));
-
-    //         toast.info('🦄 Deleted Successfully!', {
-    //             position: "bottom-left",
-    //             autoClose: 3000,
-    //             hideProgressBar: false,
-    //             closeOnClick: false,
-    //             pauseOnHover: true,
-    //             draggable: true,
-    //             progress: undefined,
-    //             theme: "dark",
-    //             // transition: Bounce,
-    //         });
-    //     }
-    // }
 
     const deletePassword = async (id) => {
         if (confirm("Do you really want to Delete it?")) {
@@ -224,7 +161,7 @@ const Manager = () => {
                         <div className="relative">
                             <input ref={passwordRef} value={form.password} onChange={handleChange} placeholder='Enter Password' className='rounded-full border border-green-500 w-full p-4 py-1' type="password" name="password" id="password" />
                             <span className='absolute right-[3px] top-[4px] cursor-pointer' onClick={showPassword}>
-                                <img ref={ref} className='p-1' width={26} src="icons\eye.png" alt="eye" />
+                                <img ref={ref} className='p-1' width={26} src="icons/eye.png" alt="eye" />
                             </span>
                         </div>
 
